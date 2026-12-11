@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Would you like to go with me in Lantern?</title>
+<meta name="claude:search" content="A cute, playful invitation page that asks someone to go with you to a lantern festival. It has a Yes button and a No button that runs away, floating glowing lanterns on a night sky, and a share panel with a copy-link button and QR code. Similar to a will-you-go-out-with-me or date invitation page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg1:#ffd9c7; --bg2:#c9b6f2; --text:#2b1f45; --card:rgba(255,255,255,.72);
+  --accent:#e8590c; --accent-text:#fff; --ghost:#fff; --ghost-text:#2b1f45; --glow:rgba(255,170,60,.55);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#0b1030; --bg2:#2a1750; --text:#fff3e0; --card:rgba(20,16,50,.72);
+    --accent:#ffb347; --accent-text:#2b1500; --ghost:#2a2358; --ghost-text:#fff3e0; --glow:rgba(255,179,71,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#0b1030; --bg2:#2a1750; --text:#fff3e0; --card:rgba(20,16,50,.72);
+  --accent:#ffb347; --accent-text:#2b1500; --ghost:#2a2358; --ghost-text:#fff3e0; --glow:rgba(255,179,71,.6);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--text);
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));background-color:var(--bg2);
+  overflow-x:hidden;
+}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.lantern{
+  position:absolute;bottom:-120px;width:var(--s);height:calc(var(--s)*1.25);
+  background:radial-gradient(ellipse at 50% 60%,#fff2b0 0%,#ffb347 45%,#e8590c 100%);
+  border-radius:45% 45% 40% 40%/50% 50% 45% 45%;
+  box-shadow:0 0 30px 8px var(--glow);
+  animation:rise var(--d) linear var(--delay) infinite;opacity:.9;
+}
+.lantern::before{content:"";position:absolute;top:-6%;left:25%;width:50%;height:8%;background:#7a3b10;border-radius:3px}
+.lantern::after{content:"";position:absolute;bottom:-18%;left:48%;width:2px;height:20%;background:#7a3b10;box-shadow:0 0 0 0 #7a3b10}
+@keyframes rise{
+  0%{transform:translate(0,0) rotate(-4deg);opacity:0}
+  10%{opacity:.9}
+  50%{transform:translate(var(--x),-60vh) rotate(4deg)}
+  100%{transform:translate(0,-130vh) rotate(-4deg);opacity:0}
+}
+main{
+  position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 20px;text-align:center;
+}
+.card{
+  background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:28px;padding:36px 28px;max-width:520px;width:100%;
+  box-shadow:0 10px 50px rgba(0,0,0,.25);
+}
+.emoji{font-size:56px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 0 14px var(--glow))}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.2;margin:8px 0 10px;font-weight:700}
+p.sub{margin:0 0 28px;opacity:.8;font-size:17px}
+.btns{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:70px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:999px;font-size:19px;padding:14px 32px;transition:transform .2s, box-shadow .2s}
+#yes{background:var(--accent);color:var(--accent-text);font-weight:700;box-shadow:0 0 24px var(--glow)}
+#yes{transition:font-size .3s,padding .3s,transform .2s,box-shadow .2s;max-width:100%}
+#yes:hover{transform:scale(1.04)}
+#yes.full{position:fixed;inset:0;z-index:7;width:100%;height:100%;max-width:none;border-radius:0;padding:0;font-size:clamp(44px,13vw,96px);display:flex;align-items:center;justify-content:center;transform:none;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.6);opacity:.4}to{transform:scale(1);opacity:1}}
+#no{background:var(--ghost);color:var(--ghost-text);transition:transform .25s ease, opacity .25s}
+#no.fly{position:fixed;z-index:5}
+.hint{min-height:24px;margin-top:20px;font-size:15px;opacity:.85}
+#done{display:none}
+#done{box-shadow:0 0 70px 10px var(--glow),0 10px 50px rgba(0,0,0,.25);animation:pop .5s ease}
+#done h1{margin:10px 0;font-size:clamp(30px,8vw,44px);text-shadow:0 0 22px var(--glow)}
+.bigLantern{font-size:92px;line-height:1;margin:6px 0;filter:drop-shadow(0 0 26px var(--glow));animation:pulse 2.4s ease-in-out infinite}
+.twinkle{display:flex;justify-content:center;gap:14px;font-size:28px}
+.twinkle span{animation:tw 1.6s ease-in-out infinite}
+.twinkle span:nth-child(2){animation-delay:.4s}
+.twinkle span:nth-child(3){animation-delay:.8s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes tw{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+.heart{position:absolute;bottom:-50px;font-size:var(--s);animation:rise var(--d) linear var(--delay) infinite}
+.shareBtn{
+  position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:6;
+  font-size:14px;padding:10px 16px;background:var(--card);color:var(--text);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 4px 18px rgba(0,0,0,.25)
+}
+#modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:20px}
+#modal.open{display:flex}
+.panel{background:var(--bg1);color:var(--text);border-radius:24px;padding:26px;max-width:360px;width:100%;text-align:center;
+  background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+.panel h2{margin:0 0 14px;font-size:22px}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:16px;min-height:100px}
+#qr img,#qr canvas{display:block}
+.row{display:flex;gap:8px;margin-top:16px}
+.row input{flex:1;min-width:0;border-radius:12px;border:1px solid rgba(128,128,128,.5);padding:10px;font-size:14px;background:var(--card);color:var(--text)}
+.row button{font-size:14px;padding:10px 16px;background:var(--accent);color:var(--accent-text)}
+.close{margin-top:14px;background:transparent;color:var(--text);font-size:14px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.lantern{animation-duration:60s}}
+
+/* ---- Opening screen redesign ---- */
+:root{--bg1:#f3b8cf;--bg2:#7f6fd0;--star:.35;--moon:.6;--hill1:#6a5ab4;--hill2:#4b3d8c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--star:1;--moon:1;--hill1:#1b1348;--hill2:#0e0a2c}}
+:root[data-theme="dark"]{--star:1;--moon:1;--hill1:#1b1348;--hill2:#0e0a2c}
+body{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--star);animation:twk 4s ease-in-out infinite alternate;
+ background-image:radial-gradient(1.6px 1.6px at 8% 12%,#fff,transparent),radial-gradient(1px 1px at 17% 34%,#fff,transparent),radial-gradient(1.4px 1.4px at 26% 8%,#fff,transparent),radial-gradient(1px 1px at 34% 46%,#fff,transparent),radial-gradient(1.6px 1.6px at 44% 20%,#fff,transparent),radial-gradient(1px 1px at 52% 6%,#fff,transparent),radial-gradient(1.4px 1.4px at 61% 38%,#fff,transparent),radial-gradient(1px 1px at 70% 16%,#fff,transparent),radial-gradient(1.6px 1.6px at 79% 52%,#fff,transparent),radial-gradient(1px 1px at 88% 28%,#fff,transparent),radial-gradient(1.4px 1.4px at 94% 10%,#fff,transparent),radial-gradient(1px 1px at 5% 58%,#fff,transparent),radial-gradient(1.2px 1.2px at 14% 74%,#fff,transparent),radial-gradient(1px 1px at 91% 70%,#fff,transparent),radial-gradient(1.2px 1.2px at 48% 64%,#fff,transparent)}
+@keyframes twk{from{opacity:calc(var(--star)*.5)}to{opacity:var(--star)}}
+#moon{position:fixed;top:8%;right:22%;width:clamp(48px,8vw,84px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;opacity:var(--moon);background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe8a8 60%,#f3cf7a);box-shadow:0 0 40px 12px rgba(255,235,160,.4)}
+#hills{position:fixed;left:0;right:0;bottom:0;width:100%;height:20vh;z-index:0;pointer-events:none}
+#hills .h1{fill:var(--hill1)}#hills .h2{fill:var(--hill2)}
+.hang{position:fixed;top:0;left:var(--l);width:var(--w);margin-left:calc(var(--w)/-2);transform-origin:top center;animation:sway 5s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+.hang::before{content:"";display:block;width:2px;height:var(--len);margin:0 auto;background:linear-gradient(#b5812f,#ffb347)}
+.hang i{display:block;position:relative;width:var(--w);height:calc(var(--w)*1.25);border-radius:45% 45% 40% 40%/50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 60%,#fff2b0 0%,#ffb347 45%,#e8590c 100%);box-shadow:0 0 34px 10px var(--glow)}
+.hang i::before{content:"";position:absolute;top:-5%;left:25%;width:50%;height:8%;background:#7a3b10;border-radius:3px}
+.hang i::after{content:"";position:absolute;bottom:-26%;left:calc(50% - 1px);width:2px;height:24%;background:#d9692a}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.card{border-radius:32px;padding:46px 30px 40px;border:1.5px solid transparent;
+ background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ffd08a,#ff8fb1 55%,#a99bff) border-box;
+ box-shadow:0 0 60px -10px var(--glow),0 20px 60px rgba(0,0,0,.28);animation:cardIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:"Dancing Script",cursive,Georgia,serif;font-size:26px;color:var(--accent);margin:0 0 6px}
+.orb{position:relative;display:inline-block;font-size:64px;line-height:1;margin:6px 0 14px}
+.orb::before{content:"";position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);animation:pulse 3s ease-in-out infinite;z-index:-1}
+.orb span{display:block;animation:bob 3.5s ease-in-out infinite;filter:drop-shadow(0 0 14px var(--glow))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#ask h1{font-weight:700;letter-spacing:.2px;margin:6px 0 12px}
+.hl{background:linear-gradient(90deg,#ff9f45,#ff5f9e);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.sub{font-style:italic}
+#yes{background:linear-gradient(135deg,#ffc863,#ff7a59);color:#3a1500;font-weight:700;letter-spacing:.3px;animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 18px var(--glow)}50%{box-shadow:0 0 40px 8px var(--glow)}}
+#no{background:transparent;border:1.5px solid rgba(128,128,128,.55);color:var(--text)}
+.hint{font-style:italic}
+@media (max-width:420px){.card{padding:38px 20px 32px}.eyebrow{font-size:23px}}
+#qr{padding:0;min-height:0;line-height:0;overflow:hidden}
+#qr img{width:220px;height:220px;display:block}
+.dl{margin-top:14px;background:var(--accent);color:var(--accent-text);font-size:15px;padding:10px 20px}
+.tip{font-size:13px;opacity:.8;margin:10px 0 0}
+.dl[hidden],.tip[hidden]{display:none}
+#done{position:relative}
+.back{position:absolute;top:14px;left:14px;width:40px;height:40px;padding:0;border-radius:50%;font-size:20px;line-height:1;background:rgba(128,128,128,.2);color:var(--text)}
+.back:hover{background:rgba(128,128,128,.35)}
+@media (prefers-reduced-motion:reduce){.hang,.orb span,.orb::before,#yes,#stars{animation:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div id="moon" aria-hidden="true"></div>
+<svg id="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0,120 C240,60 480,150 720,110 C960,70 1200,140 1440,90 L1440,200 L0,200 Z"/><path class="h2" d="M0,160 C300,110 600,180 900,150 C1100,130 1300,170 1440,140 L1440,200 L0,200 Z"/></svg>
+<div class="hang" aria-hidden="true" style="--l:6%;--w:44px;--len:90px"><i></i></div>
+<div class="hang" aria-hidden="true" style="--l:92%;--w:34px;--len:60px;animation-delay:-2s"><i></i></div>
+<div class="hang" aria-hidden="true" style="--l:15%;--w:28px;--len:34px;animation-delay:-1s"><i></i></div>
+<div id="sky" aria-hidden="true"></div>
+
+<main>
+  <section class="card" id="ask">
+    <p class="eyebrow">✨ I have a question ✨</p>
+    <div class="orb" aria-hidden="true"><span>🏮</span></div>
+    <h1>Would you like to go with me in <span class="hl">Lantern</span>?</h1>
+    <p class="sub">Promise, mag-eenjoy ka ✨</p>
+    <div class="btns">
+      <button id="yes">Yes 💛</button>
+      <button id="no">No</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </section>
+
+  <section class="card" id="done">
+    <div class="twinkle" aria-hidden="true"><span>✨</span><span>💛</span><span>✨</span></div>
+    <div class="bigLantern" aria-hidden="true">🏮</div>
+    <h1>Yun ohhh, Arigathanks sa imong pagpayag</h1>
+    <div class="twinkle" aria-hidden="true"><span>💛</span><span>🏮</span><span>💛</span></div>
+    <button class="back" id="back" aria-label="Back to start" title="Back">←</button>
+  </section>
+</main>
+
+<button class="shareBtn" id="shareOpen">Share this invite</button>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Share this invite">
+  <div class="panel">
+    <h2>Send this invite</h2>
+    <div id="qr"></div>
+    <button class="dl" id="dlQr" hidden>Download QR code</button>
+    <p class="tip" id="qrTip">Tip: long-press (or right-click) the QR to save it.</p>
+    <div class="row">
+      <input id="link" readonly aria-label="Invite link">
+      <button id="copy">Copy</button>
+    </div>
+    <button class="close" id="shareClose">Close</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  // Floating lanterns
+  var sky=document.getElementById('sky');
+  function makeLantern(){
+    var l=document.createElement('div');
+    l.className='lantern';
+    var s=24+Math.random()*40;
+    l.style.setProperty('--s',s+'px');
+    l.style.left=(Math.random()*96)+'%';
+    l.style.setProperty('--d',(14+Math.random()*16)+'s');
+    l.style.setProperty('--delay',(-Math.random()*20)+'s');
+    l.style.setProperty('--x',((Math.random()-.5)*80)+'px');
+    sky.appendChild(l);
+  }
+  for(var i=0;i<16;i++)makeLantern();
+
+  // The runaway "No" button
+  var no=document.getElementById('no'),yes=document.getElementById('yes'),hint=document.getElementById('hint');
+  var tries=0;
+  var msgs=['Sure ka na ba? 🥺','Pag-isipan mo ulit…','Please na? 🏮','Mamimiss ka ng mga lantern','Magdadala ako ng snacks!','Wala ka nang kawala 😄'];
+  function grow(){
+    tries++;
+    hint.textContent=msgs[Math.min(tries-1,msgs.length-1)];
+    no.style.transform='scale('+Math.max(.5,1-tries*.08)+')';
+    no.style.opacity=Math.max(.5,1-tries*.07);
+    if(tries>=6){
+      document.body.appendChild(yes);
+      yes.classList.add('full');
+      return;
+    }
+    yes.style.fontSize=(19+tries*9)+'px';
+    yes.style.padding=(14+tries*7)+'px '+(32+tries*8)+'px';
+  }
+  no.addEventListener('click',grow);
+
+  // Yes!
+  yes.addEventListener('click',function(){
+    document.getElementById('ask').style.display='none';
+    no.style.display='none';yes.style.display='none';
+    document.getElementById('done').style.display='block';
+    for(var i=0;i<20;i++)makeLantern();
+    document.getElementById('shareOpen').style.display='none';
+    var em=['💛','✨','🏮','💖'];
+    for(var j=0;j<26;j++){
+      var h=document.createElement('div');
+      h.className='heart';
+      h.textContent=em[j%em.length];
+      h.style.setProperty('--s',(18+Math.random()*22)+'px');
+      h.style.left=(Math.random()*96)+'%';
+      h.style.setProperty('--d',(7+Math.random()*8)+'s');
+      h.style.setProperty('--delay',(-Math.random()*10)+'s');
+      h.style.setProperty('--x',((Math.random()-.5)*90)+'px');
+      sky.appendChild(h);
+    }
+  });
+
+  // Back to start
+  document.getElementById('back').addEventListener('click',function(){
+    tries=0;
+    document.querySelectorAll('.heart').forEach(function(h){h.remove()});
+    var ls=sky.querySelectorAll('.lantern');
+    for(var k=16;k<ls.length;k++)ls[k].remove();
+    yes.classList.remove('full');
+    yes.style.fontSize='';yes.style.padding='';yes.style.display='';
+    document.querySelector('.btns').insertBefore(yes,no);
+    no.style.display='';no.style.transform='';no.style.opacity='';
+    hint.textContent='';
+    document.getElementById('done').style.display='none';
+    document.getElementById('ask').style.display='';
+    document.getElementById('shareOpen').style.display='';
+  });
+
+  // Share modal
+  var modal=document.getElementById('modal'),qrBox=document.getElementById('qr'),link=document.getElementById('link'),built=false;
+  var url=location.href.split('#')[0];
+  link.value=url;
+  var qrCanvas=null,saver=null,dlBtn=document.getElementById('dlQr'),tip=document.getElementById('qrTip');
+  function buildQR(){
+    var tmp=document.createElement('div');
+    new QRCode(tmp,{text:url,width:480,height:480,correctLevel:QRCode.CorrectLevel.M});
+    var src=tmp.querySelector('canvas');
+    var c=document.createElement('canvas');c.width=c.height=576;
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,576,576);x.drawImage(src,48,48);
+    qrCanvas=c;
+    var img=new Image();img.alt='QR code for the invite';img.src=c.toDataURL('image/png');
+    qrBox.appendChild(img);
+  }
+  if(window.claude&&claude.use){
+    claude.use('downloads').then(function(d){
+      if(d){saver=function(b){return d.save({filename:'lantern-invite-qr.png',data:b})};dlBtn.hidden=false;tip.hidden=true;}
+    }).catch(function(){});
+  }else{
+    saver=function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lantern-invite-qr.png';document.body.appendChild(a);a.click();a.remove();};
+    dlBtn.hidden=false;tip.hidden=true;
+  }
+  dlBtn.addEventListener('click',function(){
+    if(!qrCanvas||!saver)return;
+    qrCanvas.toBlob(function(b){if(b){var p=saver(b);if(p&&p.catch)p.catch(function(){});}},'image/png');
+  });
+  function openShare(){
+    modal.classList.add('open');
+    if(!built){
+      built=true;
+      try{ buildQR(); }
+      catch(e){ qrBox.textContent='QR unavailable — use the link below.'; qrBox.style.color='#2b1f45'; }
+    }
+  }
+  document.getElementById('shareOpen').addEventListener('click',openShare);
+  document.getElementById('shareClose').addEventListener('click',function(){modal.classList.remove('open')});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+  document.getElementById('copy').addEventListener('click',function(){
+    var b=this;
+    function ok(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy'},1500)}
+    try{
+      navigator.clipboard.writeText(url).then(ok,function(){link.select();document.execCommand('copy');ok()});
+    }catch(e){link.select();try{document.execCommand('copy');ok()}catch(_){}}
+  });
+})();
+</script>
+</body>
+</html>
